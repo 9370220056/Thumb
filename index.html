@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery + Flexbox Playground</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f9f9f9;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    section {
+      background: white;
+      padding: 20px;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+    }
+
+    #preview img {
+      width: 400px;
+      height: 250px;
+      border-radius: 12px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease-in-out;
+    }
+
+    #xyz {
+      margin-top: 20px;
+    }
+
+    #xyz img {
+      width: 100px;
+      height: 70px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #xyz img:hover {
+      transform: scale(1.1);
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+    }
+
+    .controls {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .controls button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .controls button:hover {
+      background: #388E3C;
+    }
+
+    .flex-container {
+      display: flex;
+      border: 2px dashed #333;
+      height: 200px;
+      margin-top: 20px;
+      align-items: center;
+      transition: all 0.3s ease;
+      background: #fafafa;
+      border-radius: 8px;
+    }
+
+    .box {
+      width: 60px;
+      height: 60px;
+      margin: 5px;
+      border-radius: 10px;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .box1 { background: #f44336; }
+    .box2 { background: #2196F3; }
+    .box3 { background: #ff9800; }
+  </style>
+</head>
+<body>
+
+  <section>
+    <h2>🖼️ Image Gallery</h2>
+    <div id="preview" style="text-align:center;">
+      <img id="bigImage" src="https://picsum.photos/id/1015/400/250" alt="Preview">
+    </div>
+
+    <div id="xyz" style="text-align:center;">
+      <img src="https://picsum.photos/id/1015/400/250" onmouseover="showImage(event)">
+      <img src="https://picsum.photos/id/1025/400/250" onmouseover="showImage(event)">
+      <img src="https://picsum.photos/id/1035/400/250" onmouseover="showImage(event)">
+      <img src="https://picsum.photos/id/1045/400/250" onmouseover="showImage(event)">
+      <img src="https://picsum.photos/id/1055/400/250" onmouseover="showImage(event)">
+    </div>
+  </section>
+
+  <section>
+    <h2>🎯 Flexbox Playground</h2>
+  
+    <div class="controls">
+      <button onclick="setJustify('flex-start')">Start</button>
+      <button onclick="setJustify('center')">Center</button>
+      <button onclick="setJustify('flex-end')">End</button>
+      <button onclick="setJustify('space-around')">Space Around</button>
+      <button onclick="setJustify('space-between')">Space Between</button>
+      <button onclick="setJustify('space-evenly')">Space Evenly</button>
+    </div>
+
+    <div id="flexBox" class="flex-container">
+      <div class="box box1">1</div>
+      <div class="box box2">2</div>
+      <div class="box box3">3</div>
+    </div>
+  </section>
+
+  <script>
+    
+    function showImage(event) {
+      let bigImg = document.getElementById("bigImage");
+      bigImg.src = event.target.src;
+    }
+
+   
+    function setJustify(value) {
+      document.getElementById("flexBox").style.justifyContent = value;
+    }
+  </script>
+
+</body>
+</html>
